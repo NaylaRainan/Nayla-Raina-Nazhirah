@@ -1,0 +1,99 @@
+### ===============================
+
+### TEST API SALES MODULE
+
+### ===============================
+
+### 🔹 1. GET ALL PRODUCTS
+
+GET http://localhost:3000/api/products
+
+###
+
+### 🔹 2. CREATE PRODUCT
+
+POST http://localhost:3000/api/products
+Content-Type: application/json
+
+{
+"name": "Sepatu",
+"price": 200000,
+"stock": 10
+}
+
+###
+
+### 🔹 3. UPDATE PRODUCT
+
+PUT http://localhost:3000/api/products/1
+Content-Type: application/json
+
+{
+"name": "Sendal",
+"price": 250000,
+"stock": 8
+}
+
+###
+
+### 🔹 4. DELETE PRODUCT
+
+DELETE http://localhost:3000/api/products/1
+
+###
+
+### 🔹 5. GET ALL CUSTOMERS
+
+GET http://localhost:3000/api/customers
+
+###
+
+### 🔹 6. CREATE CUSTOMER
+
+POST http://localhost:3000/api/customers
+Content-Type: application/json
+
+{
+"name": "Nayla",
+"city": "Jakarta"
+}
+
+###
+
+### 🔥 7. TRANSAKSI KOMPLEKS (MULTI ITEM)
+
+POST http://localhost:3000/api/transactions
+Content-Type: application/json
+
+{
+"customer_id": 5,
+"items": [
+{
+"product_id": 5,
+"quantity": 2
+},
+{
+"product_id": 5,
+"quantity": 1
+}
+]
+}
+
+###
+
+### ❌ 8. TEST ERROR (STOK TIDAK CUKUP)
+
+POST http://localhost:3000/api/transactions
+Content-Type: application/json
+
+{
+"customer_id": 5,
+"items": [
+{
+"product_id": 5,
+"quantity": 999
+}
+]
+}
+
+###
